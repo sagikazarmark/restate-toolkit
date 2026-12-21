@@ -1,5 +1,5 @@
-//! Synthetic journal-v2 robustness cases, including interleavings outside
-//! Rust SDK 0.12's immediate-await rule. Live coverage is in `e2e_smoke`.
+//! Synthetic journal-v2 robustness cases, including interleaved runs.
+//! Live coverage is in `e2e_smoke`.
 
 use restate_e2e_harness::{JournalEntry, run_result};
 use serde_json::{Value, json};

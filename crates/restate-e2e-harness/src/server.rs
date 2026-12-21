@@ -619,7 +619,7 @@ impl Restate {
     /// Earlier endpoints remain available while this handle lives.
     ///
     /// Served through the SDK's `HyperEndpoint` adapter with owned HTTP/2
-    /// connection and stream tasks. SDK 0.12's `HttpServer` detaches those
+    /// connection and stream tasks. The SDK's `HttpServer` detaches those
     /// tasks, so its graceful-shutdown timeout cannot release active handlers.
     /// The shutdown signal belongs to this handle, not a per-endpoint SIGINT handler.
     /// End successful tests with [`Self::finish`] to await shutdown and assert

@@ -1,4 +1,4 @@
-//! Configuration types and option adapters for Restate SDK 0.12 endpoints.
+//! Configuration types and option adapters for Restate SDK endpoints.
 //!
 //! [`ServiceOptionsConfig`] and [`HandlerOptionsConfig`] preserve unset SDK
 //! policy, accept human-readable durations, and work with any Serde source.

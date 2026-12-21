@@ -65,18 +65,19 @@ docker rm "$id"
 
 The image's binary is Linux-only. On macOS, use a native `restate-server` from the
 [Restate installation instructions](https://docs.restate.dev/installation).
-The quick start below is tested with **Rust SDK 0.12.0 and Restate server 1.8.0**,
+The quick start below is tested with **Rust SDK 0.14.0 and Restate server 1.8.0**,
 where vqueues, protocol v7 and scoped Virtual Objects are on by default. This crate requires
 **Unix** and **Rust 1.92 or later**.
 
 ## Quick Start
 
-In a Rust crate using edition `2024`, add these to `Cargo.toml`:
+In a Rust crate using edition `2024`, add these to `Cargo.toml` for this checkout.
+For `restate-e2e-harness` 0.5.0 from crates.io, use `restate-sdk = "0.13"` instead.
 
 ```toml
 [dev-dependencies]
-restate-e2e-harness = "0.1"
-restate-sdk = "=0.12.0"
+restate-e2e-harness = "0.5"
+restate-sdk = "0.14"
 serde_json = "1"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
@@ -198,7 +199,7 @@ Dropping the handle also requests shutdown of every local endpoint it deployed.
 Keep the Tokio runtime running to execute that shutdown; Drop does not wait for
 completion. Connections have up to ten seconds to drain; remaining connection and
 SDK handler tasks are then cancelled and joined. The private HTTP/2 server owns
-both kinds of tasks over the SDK's `HyperEndpoint` adapter, since SDK 0.12's
+both kinds of tasks over the SDK's `HyperEndpoint` adapter, since the SDK's
 `HttpServer` detaches them and its timeout only stops waiting. This terminates
 handler futures, not external effects or independently spawned application tasks.
 Earlier endpoints stay available while the handle lives, and a reused Restate
@@ -326,11 +327,9 @@ both carry a `u32` `completion_id`:
 ```
 
 Notifications must follow their commands; unrelated entries and completion
-reordering are supported. The
-[SDK 0.12.0 rule](https://docs.rs/restate-sdk/0.12.0/restate_sdk/context/trait.ContextSideEffects.html#tymethod.run)
-is to **immediately await each run before other context operations**. The helper's
-A/B → A/B and A/B → B/A cases are synthetic robustness tests, not live claims
-that interleaving runs is supported by this SDK. The real-server smoke test uses
+reordering are supported. [SDK 0.14](https://docs.rs/restate-sdk/0.14.0/restate_sdk/context/trait.ContextSideEffects.html#tymethod.run)
+supports concurrent runs through `restate_sdk::select!` or `DurableFuturesUnordered`.
+Synthetic tests cover both completion orders. The real-server smoke test uses
 immediately awaited runs, repeated names, and an intervening sleep, and verifies
 each result's distinct content and matching identity.
 

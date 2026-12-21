@@ -11,19 +11,20 @@ These are the small pieces every durable service needs around its handlers and t
 
 ## Installation
 
-Requires Rust **1.92 or later** and Restate SDK **0.12**.
+This checkout requires Rust **1.92 or later** and Restate SDK **0.14**.
+For `restate-ext` 0.5.0 from crates.io, use `restate-sdk = "0.13"` instead.
 
 ```toml
 [dependencies]
-restate-ext = "0.1"
-restate-sdk = "0.12"
+restate-ext = "0.5"
+restate-sdk = "0.14"
 ```
 
 To use the shutdown signal, enable the `shutdown` feature:
 
 ```toml
 [dependencies]
-restate-ext = { version = "0.1", features = ["shutdown"] }
+restate-ext = { version = "0.5", features = ["shutdown"] }
 ```
 
 ### Features

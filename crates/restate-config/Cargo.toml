@@ -20,7 +20,7 @@ bytes = "1.10"
 http = "1.3"
 http-body-util = "0.1"
 # Identity verification tests need a crypto provider; library users choose their own.
-restate-sdk = { workspace = true, features = ["rust_crypto"] }
+restate-sdk = { workspace = true, features = ["aws_lc_rs"] }
 serde_json = { workspace = true }
 tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }
 

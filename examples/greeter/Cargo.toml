@@ -11,9 +11,9 @@ publish = false
 [dependencies]
 restate-config = { workspace = true }
 restate-ext = { workspace = true, features = ["shutdown"] }
-# `http_server` serves the endpoint; `rust_crypto` verifies configured identity keys;
+# `http_server` serves the endpoint; `aws_lc_rs` verifies configured identity keys;
 # `tracing-span-filter` provides the filter that drops log lines re-emitted on replay.
-restate-sdk = { workspace = true, features = ["http_server", "rust_crypto", "tracing-span-filter"] }
+restate-sdk = { workspace = true, features = ["http_server", "aws_lc_rs", "tracing-span-filter"] }
 serde = { version = "1.0.228", features = ["derive"] }
 tokio = { version = "1.52.3", features = ["macros", "net", "rt-multi-thread"] }
 tracing = { workspace = true }

@@ -1,4 +1,4 @@
-//! Owned HTTP/2 serving over the SDK adapter. SDK 0.12's `HttpServer` detaches
+//! Owned HTTP/2 serving over the SDK adapter. The SDK's `HttpServer` detaches
 //! connection tasks, and Hyper's default executor detaches stream tasks too.
 //! Own both: graceful shutdown drains for ten seconds, then cancels the rest.
 

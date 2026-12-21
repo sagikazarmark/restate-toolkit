@@ -13,12 +13,13 @@ The crate integrates with the Restate SDK's endpoint builder. Your application o
 
 ## Installation
 
-Requires Rust **1.92 or later** and Restate SDK **0.12**.
+This checkout requires Rust **1.92 or later** and Restate SDK **0.14**.
+For `restate-config` 0.5.0 from crates.io, use `restate-sdk = "0.13"` instead.
 
 ```toml
 [dependencies]
-restate-config = "0.1"
-restate-sdk = "0.12"
+restate-config = "0.5"
+restate-sdk = "0.14"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 ```
