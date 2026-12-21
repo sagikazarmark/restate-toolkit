@@ -43,6 +43,6 @@ package:
 doc:
     cargo hack doc --workspace --each-feature --no-deps --locked
 
-# Audit Cargo.lock for security advisories (ignores in .cargo/audit.toml).
+# Audit Cargo.lock for security advisories.
 audit:
     cargo audit

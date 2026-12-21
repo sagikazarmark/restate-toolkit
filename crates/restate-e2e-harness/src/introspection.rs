@@ -278,9 +278,7 @@ impl JournalEntry {
 /// with Rust SDK 0.12.0, protocol v7). Supply one invocation's unfiltered journal
 /// or prefix in strictly increasing index order, as [`Admin::journal`](crate::Admin::journal)
 /// does. Notifications must follow their commands but may complete in either
-/// order, with unrelated entries between them. Rust SDK 0.12 requires immediately
-/// awaiting each run; interleaved runs are supported here for journal inspection,
-/// not as an endorsement of interleaving SDK context operations.
+/// order, with unrelated entries between them.
 ///
 /// An unnamed run can be selected with `name = ""`; repeated unnamed runs
 /// require [`run_result_at`] just like repeated non-empty names.
