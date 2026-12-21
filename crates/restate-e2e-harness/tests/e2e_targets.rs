@@ -130,7 +130,12 @@ async fn e2e_targets_isolate_the_same_service_and_key_in_each_scope() {
         let reply = restate.invoke(call, Some(&json!(label)), None).await;
         assert_eq!(reply.status, 202, "{}", reply.body);
         let id = reply.invocation_id().to_owned();
-        restate.admin().await_status(&id, &["backing-off"]).await;
+        // Restate 1.8.2 reports `running` even between retries. Wait for the
+        // invocation to start; `sample` below verifies the failing run by name.
+        restate
+            .admin()
+            .await_status(&id, &["running", "backing-off"])
+            .await;
         ids.push(id);
     }
 
